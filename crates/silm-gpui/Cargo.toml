@@ -32,5 +32,5 @@ windows = { version = "0.58", features = [
 ] }
 
 [[bin]]
-name = "LiveGUI"
+name = "silm-gpui"
 path = "src/main.rs"
