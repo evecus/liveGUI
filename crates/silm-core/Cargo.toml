@@ -1,0 +1,34 @@
+[package]
+name = "silm-core"
+version.workspace = true
+edition.workspace = true
+description = "多平台直播聚合核心逻辑：平台逆向 / 弹幕协议 / 签名引擎 / 存储 / 配置。不依赖 axum，可被 silm-web（网页服务）与 silm-gpui（Windows 原生客户端）同时复用。"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+async-trait = "0.1"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream", "gzip", "brotli", "cookies"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+clap = { version = "4", features = ["derive", "env"] }
+tracing = "0.1"
+thiserror = "1"
+anyhow = "1"
+futures-util = "0.3"
+tokio-tungstenite = { version = "0.24", features = ["rustls-tls-webpki-roots"] }
+url = "2"
+percent-encoding = "2"
+base64 = "0.22"
+md-5 = "0.10"
+sha2 = "0.10"
+rand = "0.8"
+brotli = "7"
+flate2 = "1"
+bytes = "1"
+dashmap = "6"
+rquickjs = "0.14"
+# 仅用 http crate 的 HeaderMap/HeaderName 等通用类型做鉴权校验，
+# 不依赖 axum —— silm-web 和 silm-gpui 都可以直接传入。
+http = "1"
+regex = "1"

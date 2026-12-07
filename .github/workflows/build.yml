@@ -1,0 +1,44 @@
+name: Build gui
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      build_gpui:
+        description: "是否尝试构建 silm-gpui（需要先把 Cargo.toml 里 gpui 的 rev 换成真实 commit）"
+        type: boolean
+        default: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  gpui-windows:
+    name: silm-gpui (windows)
+    runs-on: windows-latest
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_gpui == true }}
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装 Rust stable（MSVC toolchain）
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: 缓存 cargo 依赖
+        uses: Swatinem/rust-cache@v2
+        with:
+          cache-all-crates: true
+
+      - name: cargo build --release -p silm-gpui
+        run: cargo build --release -p silm-gpui
+
+      - name: 上传编译产物（成功时才有）
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: silm-gpui-windows-x86_64
+          path: target/release/LiveGUI.exe
+          if-no-files-found: ignore

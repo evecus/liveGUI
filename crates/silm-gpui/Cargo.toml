@@ -1,0 +1,36 @@
+[package]
+name = "silm-gpui"
+version.workspace = true
+edition.workspace = true
+description = "简播 Windows 原生客户端：GPUI 窗口，直接内嵌 silm-core，不额外跑网页服务进程。"
+
+[dependencies]
+silm-core = { path = "../silm-core" }
+
+# GPUI 目前只跟随 Zed 仓库发布，建议锁定一个稳定 commit（而非 branch），
+# 避免 API 随 Zed 主线变动导致编译失败。下面用 rev 占位，接入时替换成验证过的 commit hash。
+gpui = "0.2.2"
+
+tokio = { version = "1", features = ["full"] }
+anyhow = "1"
+serde_json = "1"
+
+raw-window-handle = "0.6"
+
+# 播放器：运行时动态加载 mpv-2.dll（不链接 .lib / 不需要构建期 SDK），
+# 和项目里 QuickJS／前端内嵌"运行时零额外依赖"的风格一致。
+libloading = "0.8"
+
+# Windows 子窗口创建与布局跟随（CreateWindowExW / SetWindowPos），
+# 把 mpv 的渲染表面作为原生子窗口叠加在 GPUI 窗口客户区之上。
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Graphics_Gdi",
+    "Win32_System_LibraryLoader",
+] }
+
+[[bin]]
+name = "LiveGUI"
+path = "src/main.rs"

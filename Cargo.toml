@@ -1,0 +1,11 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/silm-core",
+    "crates/silm-web",
+    "crates/silm-gpui",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
